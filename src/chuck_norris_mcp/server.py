@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+import json
 from dataclasses import asdict
 
 from fastmcp import FastMCP
 from starlette.requests import Request
-from starlette.responses import HTMLResponse
+from starlette.responses import HTMLResponse, JSONResponse
 
-from . import acting, battle, martial_arts, walker
+from . import acting, battle, battle_chat, chat, martial_arts, walker
 from .client import ChuckNorrisClient
 from .ui import HTML
 
@@ -16,6 +17,29 @@ mcp = FastMCP("chuck-norris")
 @mcp.custom_route("/", methods=["GET"])
 async def ui(request: Request) -> HTMLResponse:
     return HTMLResponse(HTML)
+
+
+@mcp.custom_route("/api/battle-chat", methods=["POST"])
+async def battle_chat_endpoint(request: Request) -> JSONResponse:
+    body = await request.json()
+    result = await battle_chat.chat_battle(
+        challenger=body.get("challenger", ""),
+        martial_art=body.get("martial_art", ""),
+        messages=body.get("messages", []),
+        user_message=body.get("user_message", ""),
+    )
+    return JSONResponse(result)
+
+
+@mcp.custom_route("/api/chat", methods=["POST"])
+async def chat_endpoint(request: Request) -> JSONResponse:
+    body = await request.json()
+    result = await chat.chat(
+        context=body.get("context", ""),
+        messages=body.get("messages", []),
+        user_message=body.get("user_message", ""),
+    )
+    return JSONResponse(result)
 
 _client = ChuckNorrisClient()
 
