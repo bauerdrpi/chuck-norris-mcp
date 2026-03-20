@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv check:*)",
+      "Bash(uv --version:*)",
+      "Bash(uv lock:*)",
+      "Bash(flake8:*)",
+      "Bash(wc:*)"
+    ]
+  }
+}

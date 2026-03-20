@@ -1,0 +1,410 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-03-20T12:00:00.000Z",
+  "__export_source": "insomnia.importers",
+  "resources": [
+    {
+      "_id": "wrk_chuck_norris_mcp",
+      "_type": "workspace",
+      "name": "Chuck Norris MCP",
+      "description": "MCP server for Chuck Norris jokes, martial arts, battles, and Walker Texas Ranger",
+      "scope": "collection",
+      "parentId": null
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "parentId": "wrk_chuck_norris_mcp",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "mcp_endpoint": "/mcp",
+        "session_id": "",
+        "content_type": "application/json",
+        "accept": "application/json, text/event-stream"
+      }
+    },
+    {
+      "_id": "env_http_local",
+      "_type": "environment",
+      "name": "Local HTTP (port 8000)",
+      "parentId": "env_base",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "mcp_endpoint": "/mcp"
+      }
+    },
+    {
+      "_id": "env_sse_local",
+      "_type": "environment",
+      "name": "Local SSE (port 8000)",
+      "parentId": "env_base",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "mcp_endpoint": "/mcp",
+        "accept": "application/json, text/event-stream"
+      }
+    },
+    {
+      "_id": "fld_session",
+      "_type": "request_group",
+      "name": "1. Session",
+      "parentId": "wrk_chuck_norris_mcp",
+      "description": "Initialize and manage MCP session"
+    },
+    {
+      "_id": "fld_jokes",
+      "_type": "request_group",
+      "name": "2. Jokes",
+      "parentId": "wrk_chuck_norris_mcp"
+    },
+    {
+      "_id": "fld_martial_arts",
+      "_type": "request_group",
+      "name": "3. Martial Arts",
+      "parentId": "wrk_chuck_norris_mcp"
+    },
+    {
+      "_id": "fld_battle",
+      "_type": "request_group",
+      "name": "4. Battle",
+      "parentId": "wrk_chuck_norris_mcp"
+    },
+    {
+      "_id": "fld_acting",
+      "_type": "request_group",
+      "name": "5. Acting Career",
+      "parentId": "wrk_chuck_norris_mcp"
+    },
+    {
+      "_id": "fld_walker",
+      "_type": "request_group",
+      "name": "6. Walker Texas Ranger",
+      "parentId": "wrk_chuck_norris_mcp"
+    },
+    {
+      "_id": "req_initialize",
+      "_type": "request",
+      "name": "Initialize Session",
+      "description": "MUST run first! Copies the mcp-session-id from the response header into the session_id environment variable.",
+      "parentId": "fld_session",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2025-03-26\",\n    \"capabilities\": {},\n    \"clientInfo\": {\n      \"name\": \"insomnia\",\n      \"version\": \"1.0\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_random_joke",
+      "_type": "request",
+      "name": "get_random_joke",
+      "description": "Get a random Chuck Norris joke. Optionally filter by category.",
+      "parentId": "fld_jokes",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_random_joke\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_random_joke_category",
+      "_type": "request",
+      "name": "get_random_joke (with category)",
+      "description": "Get a random joke filtered by category (dev, animal, science, etc.)",
+      "parentId": "fld_jokes",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_random_joke\",\n    \"arguments\": {\n      \"category\": \"dev\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_search_jokes",
+      "_type": "request",
+      "name": "search_jokes",
+      "description": "Search Chuck Norris jokes by query string.",
+      "parentId": "fld_jokes",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_jokes\",\n    \"arguments\": {\n      \"query\": \"roundhouse\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_list_categories",
+      "_type": "request",
+      "name": "list_categories",
+      "description": "List all available joke categories.",
+      "parentId": "fld_jokes",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"list_categories\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_joke_by_category",
+      "_type": "request",
+      "name": "get_joke_by_category",
+      "description": "Get a random joke from a specific category.",
+      "parentId": "fld_jokes",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_joke_by_category\",\n    \"arguments\": {\n      \"category\": \"science\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_martial_arts_info_all",
+      "_type": "request",
+      "name": "get_martial_arts_info (list all)",
+      "description": "List all martial arts with details.",
+      "parentId": "fld_martial_arts",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_martial_arts_info\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_martial_arts_info_specific",
+      "_type": "request",
+      "name": "get_martial_arts_info (specific)",
+      "description": "Get info about a specific martial art.",
+      "parentId": "fld_martial_arts",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_martial_arts_info\",\n    \"arguments\": {\n      \"name\": \"brazilian jiu-jitsu\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_battle_chuck_norris",
+      "_type": "request",
+      "name": "battle_chuck_norris",
+      "description": "Battle Chuck Norris! He always wins. Must use one of Chuck's martial arts.",
+      "parentId": "fld_battle",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"battle_chuck_norris\",\n    \"arguments\": {\n      \"challenger_name\": \"Batman\",\n      \"martial_art\": \"Karate\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_battle_invalid",
+      "_type": "request",
+      "name": "battle_chuck_norris (invalid art)",
+      "description": "Test battle with an invalid martial art — should return error.",
+      "parentId": "fld_battle",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"battle_chuck_norris\",\n    \"arguments\": {\n      \"challenger_name\": \"Batman\",\n      \"martial_art\": \"Ninjutsu\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_filmography",
+      "_type": "request",
+      "name": "get_filmography (all)",
+      "description": "Get Chuck's full filmography.",
+      "parentId": "fld_acting",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 10,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_filmography\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_filmography_filtered",
+      "_type": "request",
+      "name": "get_filmography (1980s movies)",
+      "description": "Get Chuck's 1980s movies only.",
+      "parentId": "fld_acting",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 11,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_filmography\",\n    \"arguments\": {\n      \"decade\": 1980,\n      \"type_filter\": \"movie\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_acting_career_info",
+      "_type": "request",
+      "name": "get_acting_career_info",
+      "description": "Get career overview, bio, awards, and famous roles.",
+      "parentId": "fld_acting",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 12,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_acting_career_info\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_walker_episode_random",
+      "_type": "request",
+      "name": "get_walker_episode (random)",
+      "description": "Get a random Walker, Texas Ranger episode.",
+      "parentId": "fld_walker",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 13,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_walker_episode\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_get_walker_episode_specific",
+      "_type": "request",
+      "name": "get_walker_episode (S1E1)",
+      "description": "Get a specific Walker episode by season and episode number.",
+      "parentId": "fld_walker",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 14,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_walker_episode\",\n    \"arguments\": {\n      \"season\": 1,\n      \"episode\": 1\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_walker_quote",
+      "_type": "request",
+      "name": "walker_quote (random)",
+      "description": "Get a random iconic Walker quote.",
+      "parentId": "fld_walker",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 15,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"walker_quote\",\n    \"arguments\": {}\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_walker_quote_speech",
+      "_type": "request",
+      "name": "walker_quote (justice speech)",
+      "description": "Generate a Walker-style justice speech on a topic.",
+      "parentId": "fld_walker",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 16,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"walker_quote\",\n    \"arguments\": {\n      \"topic\": \"code reviews\"\n    }\n  }\n}"
+      }
+    },
+    {
+      "_id": "req_tools_list",
+      "_type": "request",
+      "name": "List All Tools",
+      "description": "List all available MCP tools on the server.",
+      "parentId": "fld_session",
+      "method": "POST",
+      "url": "{{ _.base_url }}{{ _.mcp_endpoint }}",
+      "headers": [
+        {"name": "Content-Type", "value": "{{ _.content_type }}"},
+        {"name": "Accept", "value": "{{ _.accept }}"},
+        {"name": "mcp-session-id", "value": "{{ _.session_id }}"}
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 99,\n  \"method\": \"tools/list\"\n}"
+      }
+    }
+  ]
+}
