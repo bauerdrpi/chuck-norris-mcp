@@ -265,14 +265,6 @@ HTML = """\
   <!-- MARTIAL ARTS -->
   <div class="panel" id="martial">
     <div class="card">
-      <h3><span class="icon">&#x1f94b;</span> Martial Arts Info</h3>
-      <div class="row">
-        <div><label>Name (blank = list all)</label><input id="artName" placeholder="karate, brazilian jiu-jitsu..."></div>
-        <div style="display:flex;align-items:flex-end;padding-bottom:0.75rem"><button onclick="getMartialArts()">Look Up</button></div>
-      </div>
-      <div class="result" id="martialResult"></div>
-    </div>
-    <div class="card">
       <h3><span class="icon">&#x1f4ac;</span> Ask Chuck About Martial Arts</h3>
       <p style="color:var(--text2);font-size:0.85rem;margin-bottom:0.75rem">Chat with Chuck about techniques, training, or any martial art.</p>
       <div class="mini-chat">
@@ -321,6 +313,17 @@ HTML = """\
   <!-- ACTING -->
   <div class="panel" id="acting">
     <div class="card">
+      <h3><span class="icon">&#x1f4ac;</span> Chat With Chuck About His Career</h3>
+      <p style="color:var(--text2);font-size:0.85rem;margin-bottom:0.75rem">Ask Chuck about his movies, stunts, and behind-the-scenes stories.</p>
+      <div class="mini-chat">
+        <div class="mini-chat-messages" id="actingChatMsgs"></div>
+        <div class="mini-input-row">
+          <input id="actingChatInput" placeholder="What was it like fighting Bruce Lee?" onkeydown="if(event.key==='Enter')sendMiniChat('acting','actingChatInput','actingChatMsgs')">
+          <button onclick="sendMiniChat('acting','actingChatInput','actingChatMsgs')">Ask Chuck</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
       <h3><span class="icon">&#x1f3ac;</span> Filmography</h3>
       <div class="row">
         <div>
@@ -352,38 +355,10 @@ HTML = """\
       <button onclick="getCareerInfo()">Load Career Info</button>
       <div class="result" id="careerResult"></div>
     </div>
-    <div class="card">
-      <h3><span class="icon">&#x1f4ac;</span> Chat With Chuck About His Career</h3>
-      <p style="color:var(--text2);font-size:0.85rem;margin-bottom:0.75rem">Ask Chuck about his movies, stunts, and behind-the-scenes stories.</p>
-      <div class="mini-chat">
-        <div class="mini-chat-messages" id="actingChatMsgs"></div>
-        <div class="mini-input-row">
-          <input id="actingChatInput" placeholder="What was it like fighting Bruce Lee?" onkeydown="if(event.key==='Enter')sendMiniChat('acting','actingChatInput','actingChatMsgs')">
-          <button onclick="sendMiniChat('acting','actingChatInput','actingChatMsgs')">Ask Chuck</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- WALKER -->
   <div class="panel" id="walker">
-    <div class="card">
-      <h3><span class="icon">&#x1f920;</span> Episode Lookup</h3>
-      <div class="row">
-        <div><label>Season</label><input id="walkerSeason" type="number" min="1" max="8" placeholder="1-8"></div>
-        <div><label>Episode</label><input id="walkerEpisode" type="number" min="1" placeholder="#"></div>
-        <div style="display:flex;align-items:flex-end;padding-bottom:0.75rem"><button onclick="getEpisode()">Get Episode</button></div>
-      </div>
-      <div class="result" id="episodeResult"></div>
-    </div>
-    <div class="card">
-      <h3><span class="icon">&#x1f4a2;</span> Walker Quotes</h3>
-      <div class="row">
-        <div><label>Topic (optional &mdash; generates a justice speech)</label><input id="quoteTopic" placeholder="justice, pizza delivery, code reviews..."></div>
-        <div style="display:flex;align-items:flex-end;padding-bottom:0.75rem"><button onclick="getQuote()">Get Quote</button></div>
-      </div>
-      <div class="result" id="quoteResult"></div>
-    </div>
     <div class="card">
       <h3><span class="icon">&#x1f4ac;</span> Talk to Walker</h3>
       <p style="color:var(--text2);font-size:0.85rem;margin-bottom:0.75rem">Chat with Cordell Walker about justice, episodes, or anything Texas Ranger.</p>
@@ -394,6 +369,23 @@ HTML = """\
           <button onclick="sendMiniChat('walker','walkerChatInput','walkerChatMsgs')">Ask Walker</button>
         </div>
       </div>
+    </div>
+    <div class="card">
+      <h3><span class="icon">&#x1f4a2;</span> Walker Quotes</h3>
+      <div class="row">
+        <div><label>Topic (optional &mdash; generates a justice speech)</label><input id="quoteTopic" placeholder="justice, pizza delivery, code reviews..."></div>
+        <div style="display:flex;align-items:flex-end;padding-bottom:0.75rem"><button onclick="getQuote()">Get Quote</button></div>
+      </div>
+      <div class="result" id="quoteResult"></div>
+    </div>
+    <div class="card">
+      <h3><span class="icon">&#x1f920;</span> Episode Lookup</h3>
+      <div class="row">
+        <div><label>Season</label><input id="walkerSeason" type="number" min="1" max="8" placeholder="1-8"></div>
+        <div><label>Episode</label><input id="walkerEpisode" type="number" min="1" placeholder="#"></div>
+        <div style="display:flex;align-items:flex-end;padding-bottom:0.75rem"><button onclick="getEpisode()">Get Episode</button></div>
+      </div>
+      <div class="result" id="episodeResult"></div>
     </div>
   </div>
 </main>
