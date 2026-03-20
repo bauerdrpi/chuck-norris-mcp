@@ -129,4 +129,6 @@ def main() -> None:
 
 def main_http() -> None:
     """Run the MCP server over HTTP."""
-    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
+    import os
+    port = int(os.environ.get("PORT", "8000"))
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=port)
